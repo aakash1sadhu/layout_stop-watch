@@ -1,0 +1,72 @@
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: #fff;
+  justify-content: center;
+  align-items: center;
+  display: grid;
+}
+
+:root {
+  --seconds-duration: 60s;
+  --minutes-duration: 3600s;
+}
+
+.stopwatch {
+  border: 1vmin dotted #000;
+  border-radius: 50%;
+  width: 80vmin;
+  height: 80vmin;
+  position: relative;
+}
+
+.stopwatch--speed-up {
+  --seconds-duration: 10s;
+  --minutes-duration: 600s;
+}
+
+.stopwatch__hand {
+  transform-origin: 50% 100%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -100%)rotate(0);
+}
+
+.stopwatch__hand--minutes {
+  width: 3vmin;
+  height: 20vmin;
+  animation: rotate360 var(--minutes-duration) steps(60) infinite;
+  z-index: 2;
+  background: #0700ff;
+}
+
+.stopwatch__hand--seconds {
+  width: 1.5vmin;
+  height: 38vmin;
+  animation: rotate360 var(--seconds-duration) linear infinite;
+  z-index: 3;
+  background: #2c8000;
+}
+
+.stopwatch__pivot {
+  z-index: 4;
+  background: #f6a603;
+  border-radius: 50%;
+  width: 5vmin;
+  height: 5vmin;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@keyframes rotate360 {
+  to {
+    transform: translate(-50%, -100%)rotate(360deg);
+  }
+}
+/*# sourceMappingURL=layout_stop-watch.e378193d.css.map */
